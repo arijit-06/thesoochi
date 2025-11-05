@@ -1,0 +1,90 @@
+:root {
+  --primary-base-light: #F5EDE0;
+  --primary-accent-light: #3C8D8A;
+  --secondary-accent-light: #FF6B6B;
+  --support-1-light: #A8C686;
+  --support-2-light: #B9A6E2;
+  --neutral-light: #2E2E2E;
+  
+  --primary-base-dark: #1E1E1E;
+  --surface-base-dark: #2A2A2A;
+  --primary-accent-dark: #4FB0AC;
+  --secondary-accent-dark: #FF7A7A;
+  --support-1-dark: #9DCB8A;
+  --support-2-dark: #C2B2F0;
+  --neutral-dark: #EAE2D6;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.theme-light {
+  --bg-primary: var(--primary-base-light);
+  --bg-surface: #FFFFFF;
+  --text-primary: var(--neutral-light);
+  --accent-primary: var(--primary-accent-light);
+  --accent-secondary: var(--secondary-accent-light);
+  background-color: var(--primary-base-light);
+  color: var(--neutral-light);
+}
+
+.theme-dark {
+  --bg-primary: var(--primary-base-dark);
+  --bg-surface: var(--surface-base-dark);
+  --text-primary: var(--neutral-dark);
+  --accent-primary: var(--primary-accent-dark);
+  --accent-secondary: var(--secondary-accent-dark);
+  background-color: var(--primary-base-dark);
+  color: var(--neutral-dark);
+}
+
+h1, h2, h3, .btn {
+  font-family: 'Poppins', sans-serif;
+}
+
+.sidebar-collapsed {
+  width: 80px !important;
+}
+
+.task-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.btn-primary-custom {
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 24px;
+  font-weight: 600;
+  color: white;
+}
+
+.btn-secondary-custom {
+  background-color: var(--accent-secondary);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 24px;
+  font-weight: 600;
+  color: white;
+}
+
+.sidebar-light {
+  background-color: var(--bg-surface) !important;
+  border-color: #e9ecef !important;
+}
+
+.sidebar-dark {
+  background-color: var(--surface-base-dark) !important;
+  border-color: #495057 !important;
+}

@@ -1,0 +1,162 @@
+🎨 Task Management App – Design System Documentation
+
+This document defines the visual identity, components, and usage guidelines for consistent implementation across web + mobile.
+
+1. Color System
+🌞 Light Theme
+Role	Name	Hex	RGB
+Primary Base	Warm Beige	#F5EDE0	245, 237, 224
+Primary Accent	Muted Teal	#3C8D8A	60, 141, 138
+Secondary Accent	Coral	#FF6B6B	255, 107, 107
+Support 1	Sage Green	#A8C686	168, 198, 134
+Support 2	Lavender Mist	#B9A6E2	185, 166, 226
+Neutral	Charcoal	#2E2E2E	46, 46, 46
+🌙 Dark Theme
+Role	Name	Hex	RGB
+Primary Base	Deep Charcoal	#1E1E1E	30, 30, 30
+Surface Base	Warm Graphite	#2A2A2A	42, 42, 42
+Primary Accent	Soft Teal Glow	#4FB0AC	79, 176, 172
+Secondary Accent	Vibrant Coral	#FF7A7A	255, 122, 122
+Support 1	Sage Green Glow	#9DCB8A	157, 203, 138
+Support 2	Lavender Glow	#C2B2F0	194, 178, 240
+Neutral	Off-White Sand	#EAE2D6	234, 226, 214
+✅ Do’s & ❌ Don’ts
+
+✅ Use Primary Base for backgrounds.
+
+✅ Use Accents sparingly for CTAs and highlights.
+
+❌ Don’t use accent colors for large background fills (overwhelming).
+
+❌ Don’t mix Sage + Lavender as dual accents in the same component.
+
+2. Typography System
+Fonts
+
+Primary Display (Headings): Poppins
+
+Primary Body (Tasks/Text): Inter
+
+Sizes & Usage
+Element	Font	Weight	Size	Line Height	Usage
+H1	Poppins	Bold	32px	40px	Page titles, branding
+H2	Poppins	SemiBold	24px	32px	Section headers
+H3	Poppins	Medium	20px	28px	Subsections
+Body	Inter	Regular	16px	24px	Main text, tasks
+Small Body	Inter	Regular	14px	20px	Descriptions
+Captions	Inter	Medium	12px	16px	Dates, metadata
+Buttons	Poppins	SemiBold	14–16px	Auto	CTAs (uppercase)
+✅ Do’s & ❌ Don’ts
+
+✅ Use Poppins only for titles/CTAs → personality.
+
+✅ Use Inter for readability in lists and long-form.
+
+❌ Don’t mix Poppins & Inter in the same line.
+
+❌ Avoid using bold weight for metadata text.
+
+3. Spacing & Grid System
+Grid
+
+Desktop: 12-column grid, 72px margin, 24px gutters.
+
+Tablet: 8-column grid, 48px margin, 20px gutters.
+
+Mobile: 4-column grid, 16px margin, 16px gutters.
+
+Spacing Scale
+
+Base unit: 8px
+
+Scale: 4px increments (4, 8, 12, 16, 20, 24, 32, 40, 48, 64px).
+
+✅ Do’s & ❌ Don’ts
+
+✅ Use 8px multiples for padding/margins.
+
+✅ Maintain minimum 16px padding inside all cards/buttons.
+
+❌ Don’t mix arbitrary spacing outside the scale.
+
+4. Components
+4.1 Buttons
+
+Primary: Filled Teal (#3C8D8A / #4FB0AC) with white text.
+
+Secondary: Coral (#FF6B6B / #FF7A7A) with white text.
+
+Ghost: Transparent background, Charcoal border.
+
+Shape: Pill-rounded (24px radius).
+
+States: Hover = slight shadow + +4% brightness; Active = 95% opacity; Disabled = 40% opacity.
+
+Don’t: use multiple accent colors on the same button.
+
+4.2 Cards
+
+Background: Surface Base (Light = #F5EDE0, Dark = #2A2A2A).
+
+Corners: Rounded 16–20px.
+
+Shadow: Soft, blurred (0, 4px, 16px, rgba(0,0,0,0.1)).
+
+Optional Gradient Fill: Teal → Sage OR Coral → Lavender.
+
+4.3 Task List Items
+
+Checkbox: Circular toggle with micro-animation.
+
+States: Incomplete (neutral border), Hover (accent glow), Complete (filled accent + confetti burst).
+
+Spacing: 8px between checkbox and label.
+
+4.4 Avatars & Profiles
+
+Style: Organic blob masks for group members.
+
+Fallback: Initial-based avatars (Poppins Bold, Coral/Teal background).
+
+4.5 Dividers
+
+Type: Dotted or wavy lines.
+
+Thickness: 1–2px.
+
+Color: Neutral (Charcoal / Off-White).
+
+5. Visual Hierarchy & Layout
+Flow
+
+Top Section: Upcoming tasks & urgent items.
+
+Middle Section: Shared boards / Group tasks.
+
+Bottom Section: Reflections, streaks, history.
+
+👉 Always guide from Urgency → Group → Long-term.
+
+6. Unique Visual Elements
+
+Task Completion: Confetti / Bloom / Morphing checkmark.
+
+Transitions: Curtain slide with gradient fade.
+
+Empty States: Pastel illustrations + motivating copy.
+
+7. Interaction Patterns
+
+Task Journey Animation: Completed tasks “drop” into a Done Jar (fills over time).
+
+Mood-Linked Themes: User sets mood → gradient palette shifts.
+
+Group Puzzle Completion: Shared tasks = collaborative illustration filling (puzzle/plant).
+
+8. Accessibility Guidelines
+
+Contrast Ratio: Maintain minimum WCAG AA (4.5:1 for text).
+
+Font Sizes: Never below 12px for UI labels.
+
+Color Blindness: Accent pairings (Teal + Coral, Sage + Lavender) tested for differentiation.
