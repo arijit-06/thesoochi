@@ -1,0 +1,817 @@
+/* Glass Quick Add Task */
+.quickAdd {
+  margin-bottom: 2rem;
+}
+
+.quickAddButton {
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  border: 2px dashed var(--glass-border);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.quickAddButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border-radius: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.quickAddButton:hover::before {
+  opacity: 1;
+}
+
+.quickAddButton:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.quickAddButton > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Existing form styles */
+.quickAddForm {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.quickAddInput {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.quickAddInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.quickAddInput:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.quickAddOptions {
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dateInputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 200px;
+}
+
+.calendarIcon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dateInput {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+/* Fix calendar icon as clickable date picker trigger */
+.dateInputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 200px;
+}
+
+.calendarIcon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-secondary);
+  pointer-events: auto; /* Make sure it's clickable */
+  cursor: pointer;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.calendarIcon:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.dateInput {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2.75rem; /* More left padding for icon */
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.dateInput:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hide the default date input icon in WebKit browsers */
+.dateInput::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0.75rem;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* Style the submit button text */
+.quickAddSubmit {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-600) 0%,
+    var(--primary-700) 100%
+  );
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.quickAddSubmit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+.quickAddSubmit:disabled {
+  background: var(--glass-bg);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Rest of existing styles... */
+
+.quickAddCancel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+/* Glassmorphic buttons */
+.glassyButton {
+  padding: 0.75rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.glassyButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--primary-500);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.glassyButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Date picker styling */
+.datePickerField {
+  width: 200px !important;
+}
+
+.datePickerField .MuiOutlinedInput-root {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 12px !important;
+}
+
+.datePickerField .MuiOutlinedInput-notchedOutline {
+  border-color: var(--glass-border) !important;
+}
+
+.datePickerField .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.datePickerField .MuiInputLabel-root {
+  color: var(--text-tertiary) !important;
+}
+
+.datePickerField .MuiInputBase-input {
+  color: var(--text-primary) !important;
+}
+
+/* Left-aligned button actions */
+.quickAddActions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-start; /* Changed from flex-end to flex-start */
+  margin-top: 1rem;
+}
+
+.quickAddOptions {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Glass Task Items */
+.taskItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--primary-500);
+  border-radius: 20px;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+/* Task Item Components */
+.taskToggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskToggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.completedIcon {
+  color: var(--success);
+}
+
+.incompleteIcon {
+  color: var(--text-tertiary);
+}
+
+.taskContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.taskHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.taskTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.taskDescription {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.taskMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.taskPriority {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.taskDeadline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+.taskActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.taskAction {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  color: var(--text-tertiary);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskAction:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.taskItem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+.taskItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.taskItem > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Task List Header */
+.taskListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-bg);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  padding: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+  gap: 2rem;
+}
+
+.taskHeaderLeft {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.taskCount {
+  font-size: 1.1rem;
+  color: var(--text-tertiary);
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.taskHeaderRight {
+  display: flex;
+  gap: 3rem;
+}
+
+.headerLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 100px;
+  text-align: right;
+  letter-spacing: 0.01em;
+}
+
+
+
+/* Update SortableHeader to work inline */
+.sortHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  margin: 0; /* Remove margin since it's inline now */
+}
+.sortHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  margin: 0; /* Remove margin since it's inline now */
+}
+
+/* Loading and empty states */
+.loadingSpinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--glass-border);
+  border-top: 3px solid var(--primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-tertiary);
+}
+
+.emptyStateMessage {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* COMPREHENSIVE RESPONSIVE DESIGN */
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .taskListHeader {
+    padding: 1rem 1.5rem;
+    gap: 1.5rem;
+  }
+  
+  .taskHeaderLeft {
+    font-size: 1.75rem;
+  }
+  
+  .taskItem {
+    padding: 1.25rem;
+  }
+}
+
+/* Mobile - Comprehensive responsive improvements */
+@media (max-width: 768px) {
+  /* Quick Add Task Mobile */
+  .quickAddButton {
+    font-size: 16px; /* Prevent iOS zoom */
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .quickAddInput {
+    font-size: 16px; /* Prevent iOS zoom */
+    padding: 1rem 1.25rem;
+  }
+
+  .quickAddForm {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .quickAddActions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .quickAddSubmit,
+  .quickAddCancel,
+  .glassyButton {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    font-size: 16px;
+    min-height: 48px; /* Touch-friendly minimum */
+  }
+
+  /* Task List Header Mobile */
+  .taskListHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  
+  .taskHeaderLeft {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  
+  .taskHeaderRight {
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .headerLabel {
+    min-width: auto;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  /* Task Item Mobile */
+  .taskItem {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 16px;
+    margin-bottom: 0.75rem;
+  }
+  
+  .taskContent {
+    width: 100%;
+  }
+  
+  .taskHeader {
+    margin-bottom: 1rem;
+  }
+  
+  .taskTitle {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+  
+  .taskDescription {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+  
+  .taskMeta {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  
+  .taskPriority {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .taskDeadline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .taskActions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--glass-border);
+  }
+  
+  .taskAction {
+    padding: 0.75rem;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  .taskAction span {
+    display: inline;
+  }
+  
+  .taskToggle {
+    align-self: flex-start;
+    padding: 0.5rem;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Date Picker Mobile */
+  .datePickerField {
+    width: 100% !important;
+  }
+  
+  .quickAddOptions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .dateInputContainer {
+    max-width: 100%;
+  }
+  
+  .dateInput {
+    font-size: 16px;
+    padding: 1rem 1.25rem 1rem 3rem;
+  }
+
+  /* Loading and Empty States Mobile */
+  .emptyState {
+    padding: 2rem 1rem;
+  }
+  
+  .emptyStateMessage {
+    font-size: 1rem;
+  }
+}
+
+/* Small mobile - Extra small screens */
+@media (max-width: 480px) {
+  .quickAddForm {
+    padding: 1rem;
+  }
+  
+  .taskItem {
+    padding: 0.875rem;
+    gap: 0.875rem;
+  }
+  
+  .taskListHeader {
+    padding: 0.875rem;
+  }
+  
+  .taskHeaderLeft {
+    font-size: 1.25rem;
+  }
+  
+  .headerLabel {
+    font-size: 0.75rem;
+  }
+  
+  .taskActions {
+    gap: 0.75rem;
+  }
+}
+
+/* Touch devices - Remove hover effects and add touch feedback */
+@media (hover: none) and (pointer: coarse) {
+  .quickAddButton:hover,
+  .taskItem:hover {
+    transform: none;
+  }
+
+  .quickAddButton:hover::before {
+    opacity: 0;
+  }
+  
+  /* Add active states for touch feedback */
+  .quickAddButton:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .taskAction:active,
+  .taskToggle:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .glassyButton:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+/* Success toast notification */
+.successToast {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-left: 4px solid #22c55e;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
