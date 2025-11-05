@@ -1,0 +1,80 @@
+.sortHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1.5rem;
+  user-select: none;
+  justify-content: flex-end;
+  box-shadow: var(--glass-shadow);
+}
+
+.sortField {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.sortField:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.sortField.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.fieldLabel {
+  white-space: nowrap;
+}
+
+.sortIcon {
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+}
+
+.sortField.active .sortIcon {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+/* Mobile - Just enable horizontal scroll */
+@media (max-width: 768px) {
+  .sortHeader {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+
+  .sortField {
+    flex-shrink: 0;
+  }
+}
+
+/* Touch devices - Remove hover only */
+@media (hover: none) and (pointer: coarse) {
+  .sortField:hover {
+    background: transparent;
+    transform: none;
+  }
+}

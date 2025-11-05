@@ -1,0 +1,349 @@
+.authContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-50) 0%,
+    var(--primary-100) 100%
+  );
+}
+
+[data-theme="dark"] .authContainer {
+  background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+}
+
+.authCard {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem;
+  border: 1px solid var(--border-primary);
+}
+
+.authHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.authTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.authSubtitle {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.authForm {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: var(--transition);
+  box-sizing: border-box;
+  /* Improve mobile input handling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+}
+
+.authButton {
+  width: 100%;
+  padding: 0.875rem;
+  background-color: var(--primary-600);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 0.5rem;
+}
+
+.authButton:hover:not(:disabled) {
+  background-color: var(--primary-700);
+}
+
+.authButton:disabled {
+  background-color: var(--gray-400);
+  cursor: not-allowed;
+}
+
+.authDivider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+.authDivider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border-primary);
+}
+
+.authDivider span {
+  background-color: var(--bg-primary);
+  padding: 0 1rem;
+}
+
+.googleButton {
+  width: 100%;
+  padding: 0.875rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.googleButton:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.googleIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.authFooter {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.authLink {
+  background: none;
+  border: none;
+  color: var(--primary-600);
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.authLink:hover {
+  color: var(--primary-700);
+  text-decoration: underline;
+}
+
+.errorText {
+  color: var(--error);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* COMPREHENSIVE RESPONSIVE AUTH DESIGN */
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .authContainer {
+    padding: 1.5rem;
+  }
+  
+  .authCard {
+    max-width: 450px;
+    padding: 2.25rem;
+  }
+}
+
+/* Mobile - Comprehensive improvements */
+@media (max-width: 768px) {
+  .authContainer {
+    padding: 1rem;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  .authCard {
+    padding: 1.5rem;
+    max-width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+  
+  .authTitle {
+    font-size: 1.75rem;
+  }
+  
+  .authSubtitle {
+    font-size: 0.9rem;
+  }
+  
+  .formInput {
+    padding: 1rem;
+    font-size: 16px; /* Prevent iOS zoom */
+    border-radius: 12px;
+    min-height: 48px;
+  }
+  
+  .authButton {
+    padding: 1rem;
+    font-size: 16px;
+    min-height: 48px;
+    border-radius: 12px;
+  }
+  
+  .googleButton {
+    padding: 1rem;
+    font-size: 16px;
+    min-height: 48px;
+    border-radius: 12px;
+    gap: 1rem;
+  }
+  
+  .googleIcon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .authHeader {
+    margin-bottom: 1.5rem;
+  }
+  
+  .formGroup {
+    margin-bottom: 1.25rem;
+  }
+  
+  .authFooter {
+    margin-top: 1.5rem;
+  }
+  
+  .authLink {
+    font-size: 16px;
+    padding: 0.5rem;
+    display: inline-block;
+  }
+}
+
+/* Small mobile - Extra optimizations */
+@media (max-width: 480px) {
+  .authContainer {
+    padding: 0.75rem;
+  }
+
+  .authCard {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+  
+  .authTitle {
+    font-size: 1.5rem;
+  }
+  
+  .authSubtitle {
+    font-size: 0.85rem;
+  }
+  
+  .formInput {
+    padding: 0.875rem;
+  }
+  
+  .authButton,
+  .googleButton {
+    padding: 0.875rem;
+  }
+}
+
+/* Touch devices - Better interaction feedback */
+@media (hover: none) and (pointer: coarse) {
+  .authButton:active {
+    transform: scale(0.98);
+    background-color: var(--primary-700);
+  }
+  
+  .googleButton:active {
+    transform: scale(0.98);
+    background-color: var(--bg-secondary);
+  }
+  
+  .authLink:active {
+    transform: scale(0.98);
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: 6px;
+  }
+  
+  /* Remove hover effects */
+  .authButton:hover,
+  .googleButton:hover,
+  .authLink:hover {
+    transform: none;
+  }
+}
+
+/* Landscape mobile - Optimize for landscape */
+@media (max-width: 768px) and (orientation: landscape) {
+  .authContainer {
+    padding: 0.5rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+  
+  .authCard {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .authHeader {
+    margin-bottom: 1rem;
+  }
+  
+  .authTitle {
+    font-size: 1.5rem;
+  }
+  
+  .formGroup {
+    margin-bottom: 1rem;
+  }
+  
+  .authFooter {
+    margin-top: 1rem;
+  }
+}
